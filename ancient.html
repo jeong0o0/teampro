@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Ancient Cryptography | 고대 암호관</title>
+    <link rel="stylesheet" href="style.css" />
+    <style>
+      .scytale-container {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        margin: 40px 0;
+      }
+      .rod {
+        width: 400px;
+        height: 80px;
+        background: #d2b48c;
+        border-radius: 40px;
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+        box-shadow: inset 0 0 30px rgba(0, 0, 0, 0.2);
+      }
+      .strip {
+        position: absolute;
+        width: 120%;
+        height: 50px;
+        background: rgba(245, 222, 179, 0.7);
+        transform: rotate(-5deg);
+        transition: 0.8s;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: monospace;
+        font-size: 1.2rem;
+        letter-spacing: 15px;
+      }
+      .rod:hover .strip {
+        transform: rotate(0deg);
+        background: rgba(255, 255, 255, 0.9);
+        letter-spacing: 8px;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="logo">
+        <a href="index.html" style="color: white; text-decoration: none"
+          >Museum of Cryptography</a
+        >
+      </div>
+    </header>
+    <section class="section">
+      <h2 class="section-title">고대 암호관 (Ancient)</h2>
+      <div style="max-width: 800px; margin: 0 auto">
+        <h3>스키테일(Scytale) 시각화</h3>
+        <p>마우스를 막대(봉)에 올리면 종이 띠가 정렬되며 암호가 해독됩니다.</p>
+        <div class="scytale-container">
+          <div class="rod">
+            <div class="strip">S C Y T A L E _ C O D E</div>
+          </div>
+        </div>
+        <hr style="margin: 40px 0; border: 0; border-top: 1px solid #eee" />
+        <h3>카이사르(Caesar) 암호</h3>
+        <p>알파벳을 3칸씩 밀어내는 치환 암호의 기초입니다.</p>
+        <div
+          style="
+            background: #f4f4f4;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+            font-family: monospace;
+          "
+        >
+          Plain: A B C D E F G<br />
+          Cipher: D E F G H I J
+        </div>
+        <a
+          href="index.html"
+          style="
+            display: inline-block;
+            margin-top: 40px;
+            color: #c9a063;
+            text-decoration: none;
+          "
+          >← 메인으로 돌아가기</a
+        >
+      </div>
+    </section>
+  </body>
+</html>

@@ -1,0 +1,257 @@
+/* 1. 기본 초기화 및 공통 스타일 */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+}
+body {
+  font-family: 'Noto Sans KR', sans-serif;
+  line-height: 1.6;
+  background-color: #fff;
+  color: #333;
+}
+
+/* 2. 네비게이션 헤더 */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 8%;
+  background-color: #000;
+  color: #fff;
+  position: fixed;
+  width: 100%;
+  top: 0;
+  z-index: 100;
+}
+.logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.4rem;
+  letter-spacing: 2px;
+}
+.nav-links {
+  display: flex;
+  list-style: none;
+}
+.nav-links li {
+  padding: 0 20px;
+}
+.nav-links a {
+  color: #fff;
+  text-decoration: none;
+  font-size: 0.9rem;
+}
+
+/* 3. 메인 히어로 섹션 (index.html 전용) */
+.hero {
+  height: 100vh;
+  background:
+    linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)),
+    url('https://images.unsplash.com/photo-1639762681485-074b7f938ba0?auto=format&fit=crop&q=80&w=2000');
+  background-size: cover;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #fff;
+  text-align: center;
+}
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 4rem;
+}
+
+/* 4. 섹션 공통 및 전시 카드 */
+.section {
+  padding: 120px 8% 80px;
+}
+.section.dark {
+  background-color: #000;
+  color: #fff;
+}
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.5rem;
+  text-align: center;
+  margin-bottom: 60px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 40px;
+}
+.card {
+  border-bottom: 1px solid #ddd;
+  padding-bottom: 20px;
+  transition: 0.3s;
+}
+.card:hover {
+  transform: translateY(-10px);
+}
+.card-img {
+  height: 400px;
+  background-color: #eee;
+  margin-bottom: 20px;
+  background-size: cover;
+  background-position: center;
+}
+
+/* 개별 카드 이미지 배경 */
+.img-ancient {
+  background-image: url('https://images.unsplash.com/photo-1599739291060-4578e77dac5d?q=80&w=1000');
+}
+.img-mid {
+  background-image: url('https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=1000');
+}
+.img-present {
+  background-image: url('https://images.unsplash.com/photo-1639322537228-f710d846310a?q=80&w=1000');
+}
+
+/* 5. 전시관별 전용 애니메이션/인터랙션 스타일 (새로 추가됨) */
+
+/* [고대] 스키테일 */
+.scytale-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 40px 0;
+}
+.rod {
+  width: 400px;
+  height: 80px;
+  background: #d2b48c;
+  border-radius: 40px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  box-shadow: inset 0 0 30px rgba(0, 0, 0, 0.2);
+}
+.strip {
+  position: absolute;
+  width: 120%;
+  height: 50px;
+  background: rgba(245, 222, 179, 0.7);
+  transform: rotate(-5deg);
+  transition: 0.8s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: monospace;
+  font-size: 1.2rem;
+  letter-spacing: 15px;
+}
+.rod:hover .strip {
+  transform: rotate(0deg);
+  background: rgba(255, 255, 255, 0.9);
+  letter-spacing: 8px;
+}
+
+/* [근대] 에니그마 & 튜링 로그 */
+.enigma-display {
+  display: flex;
+  gap: 15px;
+  justify-content: center;
+  margin: 30px 0;
+}
+.part {
+  width: 100px;
+  height: 120px;
+  border: 2px solid #333;
+  display: flex;
+  align-items: center;
+  text-align: center;
+  justify-content: center;
+  background: #f9f9f9;
+  font-size: 0.9rem;
+  transition: 0.3s;
+}
+.active {
+  background: #ffe066;
+  border-color: #c9a063;
+  transform: scale(1.05);
+}
+
+#bombe-log {
+  background: #1a1a1a;
+  color: #00ff00;
+  padding: 15px;
+  font-family: 'Courier New', monospace;
+  height: 150px;
+  overflow-y: hidden;
+  border-radius: 5px;
+  margin-top: 20px;
+  font-size: 0.85rem;
+}
+
+/* [현대] 블록체인 */
+.chain {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 30px;
+  overflow-x: auto;
+  padding: 20px 0;
+}
+.block {
+  padding: 15px;
+  border: 2px solid #c9a063;
+  background: #333;
+  color: #fff;
+  min-width: 120px;
+  text-align: center;
+  border-radius: 5px;
+  position: relative;
+}
+.block::after {
+  content: '🔗';
+  position: absolute;
+  right: -22px;
+  top: 35%;
+  color: #c9a063;
+}
+.block:last-child::after {
+  content: '';
+}
+
+/* 6. 팀원 및 공통 요소 */
+.team-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+}
+.member-card {
+  border: 1px solid #333;
+  padding: 30px;
+  text-align: center;
+  transition: 0.3s;
+  color: #fff;
+}
+.member-card:hover {
+  border-color: #c9a063;
+}
+
+.btn-action {
+  display: block;
+  margin: 20px auto;
+  padding: 12px 30px;
+  background: #c9a063;
+  color: white;
+  border: none;
+  cursor: pointer;
+  font-weight: bold;
+  border-radius: 4px;
+  transition: 0.3s;
+}
+
+footer {
+  padding: 50px;
+  text-align: center;
+  background: #000;
+  color: #444;
+  font-size: 0.8rem;
+}
